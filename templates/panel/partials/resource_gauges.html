@@ -1,0 +1,57 @@
+<div class="space-y-4">
+  <!-- Espace Disque -->
+  <div>
+    <div class="flex items-center justify-between text-xs mb-1">
+      <span class="font-medium text-slate-700">Espace disque</span>
+      <span class="text-slate-500 font-mono">
+        {{ metrics.disk_used_mb }} / {{ metrics.disk_quota_mb }} Mo ({{ metrics.disk_percent }}%)
+      </span>
+    </div>
+    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+      <div class="h-2 rounded-full transition-all duration-500 {% if metrics.disk_percent >= 90 %}bg-rose-500{% elif metrics.disk_percent >= 75 %}bg-amber-500{% else %}bg-indigo-600{% endif %}"
+           style="width: {{ metrics.disk_percent }}%"></div>
+    </div>
+  </div>
+
+  <!-- Bande passante -->
+  <div>
+    <div class="flex items-center justify-between text-xs mb-1">
+      <span class="font-medium text-slate-700">Bande passante mensuelle</span>
+      <span class="text-slate-500 font-mono">
+        {{ metrics.bandwidth_used_mb }} / {{ metrics.bandwidth_quota_mb }} Mo ({{ metrics.bandwidth_percent }}%)
+      </span>
+    </div>
+    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+      <div class="h-2 rounded-full bg-sky-500 transition-all duration-500"
+           style="width: {{ metrics.bandwidth_percent }}%"></div>
+    </div>
+  </div>
+
+  <!-- Compteurs Quotas -->
+  <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+    <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-100">
+      <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Domaines</p>
+      <p class="text-sm font-semibold text-slate-800 mt-0.5">
+        {{ metrics.domains_count }} <span class="text-xs font-normal text-slate-400">/ {{ metrics.max_domains }}</span>
+      </p>
+    </div>
+    <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-100">
+      <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Bases SQL</p>
+      <p class="text-sm font-semibold text-slate-800 mt-0.5">
+        {{ metrics.databases_count }} <span class="text-xs font-normal text-slate-400">/ {{ metrics.max_databases }}</span>
+      </p>
+    </div>
+    <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-100">
+      <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">E-mails</p>
+      <p class="text-sm font-semibold text-slate-800 mt-0.5">
+        {{ metrics.emails_count }} <span class="text-xs font-normal text-slate-400">/ {{ metrics.max_emails }}</span>
+      </p>
+    </div>
+    <div class="rounded-lg bg-slate-50 p-2.5 border border-slate-100">
+      <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">CPU / RAM</p>
+      <p class="text-sm font-semibold text-slate-800 mt-0.5">
+        {{ metrics.cpu_percent }}% <span class="text-xs font-normal text-slate-400">&bull; {{ metrics.ram_used_mb }} Mo</span>
+      </p>
+    </div>
+  </div>
+</div>

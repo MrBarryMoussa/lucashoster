@@ -1,0 +1,52 @@
+# ==============================================================================
+# Plateforme d'Hébergement Web (Équivalent cPanel + WHMCS)
+# Stack : Django 5.x + HTMX + Tailwind CSS + Celery/Redis + Ajenti
+# ==============================================================================
+
+# --- Core Web Framework ---
+Django>=5.1,<5.2
+django-environ>=0.11.2
+whitenoise>=6.8.2
+gunicorn>=23.0.0
+
+# --- Base de données ---
+psycopg[binary]>=3.2.3
+
+# --- Frontend / HTMX / UI ---
+django-htmx>=1.21.0
+django-widget-tweaks>=1.5.0
+
+# --- Authentification & Sécurité ---
+django-allauth>=65.3.0
+django-otp>=1.5.4
+qrcode>=8.0
+cryptography>=44.0.0
+
+# --- Tâches Asynchrones & Planification ---
+celery[redis]>=5.4.0
+redis>=5.2.0
+django-celery-beat>=2.7.0
+django-celery-results>=2.5.1
+
+# --- Facturation & Génération PDF (WHMCS Engine) ---
+WeasyPrint>=63.1
+Pillow>=11.0.0
+
+# --- Passerelles de Paiement ---
+stripe>=11.3.0
+cinetpay-sdk>=0.1.0
+requests>=2.32.3
+httpx>=0.28.1
+
+# --- Utilitaires Réseau, WHOIS & DNS ---
+python-whois>=0.9.4
+dnspython>=2.7.0
+
+# --- Connecteur Système / Ajenti / Base de données clients ---
+PyMySQL>=1.1.1
+paramiko>=3.5.0
+
+# --- Outils de Développement & Qualité (optionnel en prod) ---
+pytest>=8.3.4
+pytest-django>=4.9.0
+ruff>=0.8.4
