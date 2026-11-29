@@ -34,7 +34,7 @@ Pillow>=11.0.0
 
 # --- Passerelles de Paiement ---
 stripe>=11.3.0
-cinetpay-sdk>=0.1.0
+# CinetPay & PayDunya : intégration REST API via requests / httpx
 requests>=2.32.3
 httpx>=0.28.1
 
